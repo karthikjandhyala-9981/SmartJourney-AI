@@ -113,7 +113,16 @@ def create_app():
     # Initialize Firebase Admin SDK (skip gracefully if missing)
     init_firebase()
 
-    # Health check endpoint
+    # Root & health check endpoints
+    @app.route("/", methods=["GET"])
+    def root_status():
+        return jsonify({
+            "status": "healthy",
+            "service": "SmartJourney AI Backend",
+            "health": "/api/health",
+            "firebase_initialized": is_firebase_initialized()
+        }), 200
+
     @app.route("/api/health", methods=["GET"])
     def health():
         return jsonify({
